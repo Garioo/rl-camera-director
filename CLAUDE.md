@@ -13,8 +13,9 @@ Baselines: Cinemachine-only (Target Group + ClearShot) and a random director.
 
 ## Tech stack
 - Unity 6000.6.0f1, URP 17.6, new Input System (use it, not the legacy Input class).
-- To add: Cinemachine 3.x, ML-Agents 4.x (uses the already installed com.unity.ai.inference).
-- Python: Jupyter notebook + scikit-learn for the classifiers; mlagents trainer for PPO.
+- Cinemachine 3.1.6 (namespace `Unity.Cinemachine`), ML-Agents 4.1.0 (uses com.unity.ai.inference).
+- Python: Jupyter notebook + scikit-learn for the classifiers; mlagents trainer for PPO
+  (ML-Agents requires Python 3.10, 3.10.12 recommended; use a separate venv in `Python/`).
 
 ## Core design
 - **Arena:** floor, walls for occlusion, 3–4 scripted bots (wander, chase, attack, pickups, random events).

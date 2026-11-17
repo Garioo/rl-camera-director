@@ -12,9 +12,9 @@ Each phase ends with something that runs. Dates are added once the hand-in date 
 - Everything driven by one seed, so an episode replays identically.
 
 ## Phase 1: Setup
-- [ ] Add packages: Cinemachine 3.x, ML-Agents 4.x
-- [ ] Folders: `Assets/_Project/{Scripts,Scenes,Prefabs,Materials}`, `Python/`, `Data/`
-- [ ] Remove the URP sample/tutorial content
+- [x] Add packages: Cinemachine 3.1.6, ML-Agents 4.1.0
+- [x] Folders: `Assets/_Project/{Scripts,Scenes,Prefabs,Materials}`, `Python/`, `Data/`
+- [x] Remove the URP sample/tutorial content (SampleScene moved to `_Project/Scenes/Arena.unity`)
 - **Done when:** empty `Arena` scene opens with no errors.
 
 ## Phase 2: Arena and fight
