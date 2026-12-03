@@ -33,7 +33,6 @@ Everything is seeded, so the runs repeat exactly. In Unity, open the Arena scene
 | Evaluate all on test seeds | Runs every director on test seeds 10000–10019 (Table 2) | `Python/results/eval_*_test.csv` |
 | Evaluate all | Same on validation seeds 2000–2019 | `Python/results/eval_*.csv` |
 | Train Q-learning | Retrains the Q-table (300 episodes, seeds 5000+) | `Assets/_Project/Models/qtable.csv`, `Python/results/qlearning_curve.csv` |
-| Capture camera stills | Renders each camera (Figure 1) | `Report/figures/still_*.png` |
 
 Python 3.10.12, set up once:
 
@@ -43,7 +42,6 @@ cd Python && python3.10 -m venv .venv && .venv/bin/pip install -r requirements.t
 
 - `Python/imitation.ipynb` retrains the imitation models on `Data/` and exports `imitation_mlp.onnx`.
 - `Python/test_stats.py` prints Table 2 (means, cut rates, Wilcoxon tests) from the test CSVs.
-- `Python/make_figures.py` makes the report figures in `Report/figures/`.
 
 To record new demonstrations, set the policy to **Keyboard**, activate **Episode > Recorder** and press Play.
 Each session is written to `Data/session_XX.csv`.
