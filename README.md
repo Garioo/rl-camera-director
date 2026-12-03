@@ -4,9 +4,6 @@ A learned camera director for a Unity arena. Cinemachine moves five cameras; fou
 picks which one is live. Four directors are compared: imitation of my own directing (MLP), tabular Q-learning,
 a random director and Cinemachine on its own (ClearShot).
 
-- Report: `Report/report.docx`
-- Demo video: `Report/demo.mp4`
-
 ## Just watch it
 No Python and no training are needed: the trained models are included.
 
@@ -30,7 +27,7 @@ Everything is seeded, so the runs repeat exactly. In Unity, open the Arena scene
 
 | Menu item | What it does | Output |
 |---|---|---|
-| Evaluate all on test seeds | Runs every director on test seeds 10000–10019 (Table 2) | `Python/results/eval_*_test.csv` |
+| Evaluate all on test seeds | Runs every director on test seeds 10000–10019 | `Python/results/eval_*_test.csv` |
 | Evaluate all | Same on validation seeds 2000–2019 | `Python/results/eval_*.csv` |
 | Train Q-learning | Retrains the Q-table (300 episodes, seeds 5000+) | `Assets/_Project/Models/qtable.csv`, `Python/results/qlearning_curve.csv` |
 
@@ -41,7 +38,7 @@ cd Python && python3.10 -m venv .venv && .venv/bin/pip install -r requirements.t
 ```
 
 - `Python/imitation.ipynb` retrains the imitation models on `Data/` and exports `imitation_mlp.onnx`.
-- `Python/test_stats.py` prints Table 2 (means, cut rates, Wilcoxon tests) from the test CSVs.
+- `Python/test_stats.py` prints the test results (means, cut rates, Wilcoxon tests) from the test CSVs.
 
 To record new demonstrations, set the policy to **Keyboard**, activate **Episode > Recorder** and press Play.
 Each session is written to `Data/session_XX.csv`.
@@ -50,11 +47,11 @@ Each session is written to `Data/session_XX.csv`.
 - `Assets/_Project/Scripts/`: the arena and bots (`Arena`, `Hero`, `Enemy`, `EpisodeManager`), the shared
   observation and reward (`Observation`, `Reward`), the director and its policies (`CameraDirector`, `*Policy`),
   recording (`DemoRecorder`) and evaluation (`Evaluation`). `Editor/` holds the Director menu.
-- `Assets/_Project/Models/`: `qtable.csv` is the Q-learning director used in the report (the same as
+- `Assets/_Project/Models/`: `qtable.csv` is the final Q-learning director (the same as
   `qtable_v4.csv`). `qtable_v1`–`v7` are the earlier reward and state versions, and `imitation_mlp.onnx` is the
   imitation director.
 - `Data/`: my recorded demonstrations (5,842 rows), with a dataset card in `Data/DATASET_CARD.md`.
-- `Python/results/`: the evaluation and training CSVs behind the report.
+- `Python/results/`: the evaluation and training results as CSV files.
 
 ## Credits
 Unity Cinemachine, Unity Inference Engine, scikit-learn and SciPy. No other code was reused.
