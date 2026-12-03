@@ -1,0 +1,10 @@
+# Python 3.10.12
+numpy<2
+pandas
+scikit-learn
+# scipy 1.15 wheels fail to load on this macOS (dyld rejects _spropack); 1.14.1 works
+scipy==1.14.1
+matplotlib
+onnx
+onnxruntime
+jupyter

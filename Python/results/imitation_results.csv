@@ -1,0 +1,6 @@
+director,cut precision ±0.5s,cut recall ±0.5s,cut F1,camera accuracy on my cuts,cuts per minute,cut threshold
+Never cut / my most-used camera,,0.0,,0.746,0.0,
+Random at my cut rate,0.313,0.333,0.323,0.222,16.75,
+kNN,0.429,0.048,0.086,0.683,1.75,0.2
+Random forest,0.2,0.063,0.096,0.778,6.25,0.2
+MLP,0.417,0.349,0.38,0.73,21.0,0.23425609691383883
